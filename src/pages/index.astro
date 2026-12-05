@@ -1,17 +1,45 @@
 ---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import Hero from "@/components/Hero.astro";
+import Portfolio from "@/components/Portfolio.astro";
+import OpenSource from "@/components/OpenSource.astro";
+import WritingHosting from "@/components/WritingHosting.astro";
+import Experience from "@/components/Experience.astro";
+import Contact from "@/components/Contact.astro";
+import { profile } from "@/data/profile";
+
+const description = profile.bio.join(" ");
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Yusuf Akhsan | Portfolio</title>
-	</head>
-	<body>
-		<h1>Yusuf Akhsan</h1>
-		<p>Portfolio of Yusuf Akhsan.</p>
-	</body>
-</html>
+<BaseLayout title={`${profile.name} — ${profile.role}`} description={description}>
+  <SiteHeader />
+
+  <main>
+    <Hero />
+    <Portfolio />
+    <OpenSource />
+    <WritingHosting />
+    <Experience />
+    <Contact />
+  </main>
+
+  <footer class="border-t border-ink/10">
+    <div
+      class="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-6 text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10"
+    >
+      <p>© 2026 {profile.shortName}</p>
+      <div class="flex items-center gap-5">
+        <a class="nav-link" href={profile.linkedin} target="_blank" rel="noreferrer"
+          >LinkedIn <span aria-hidden="true">↗</span></a
+        >
+        <a class="nav-link" href={profile.x} target="_blank" rel="noreferrer"
+          >X <span aria-hidden="true">↗</span></a
+        >
+        <a class="nav-link" href={profile.github} target="_blank" rel="noreferrer"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </div>
+  </footer>
+</BaseLayout>

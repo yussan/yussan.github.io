@@ -1,0 +1,42 @@
+---
+interface Props {
+  total: number;
+  noun?: string;
+  rows?: number;
+  moreLabel?: string;
+}
+
+const { total, noun = "items", rows = 1, moreLabel } = Astro.props;
+
+const showAllLabel = moreLabel ?? `Show all ${total} ${noun}`;
+---
+
+<div data-collapsible data-rows={rows} data-show-label={showAllLabel} data-less-label="Show less">
+  <slot />
+
+  <div class="mt-6 flex justify-center" data-collapse-control hidden>
+    <button
+      type="button"
+      data-collapse-toggle
+      aria-expanded="false"
+      class="group inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-white py-2.5 pl-5 pr-4 text-[12px] font-medium text-ink transition-colors duration-300 hover:border-signal/40 hover:text-signal"
+    >
+      <span data-collapse-label>{showAllLabel}</span>
+      <svg
+        class="transition-transform duration-300 group-aria-expanded:rotate-180"
+        data-collapse-chevron
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+  </div>
+</div>

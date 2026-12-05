@@ -1,0 +1,119 @@
+---
+import { portfolioItems } from "@/data/portfolio";
+import Collapsible from "@/components/Collapsible.astro";
+---
+
+<section id="portfolio" class="relative scroll-mt-24 overflow-hidden border-t border-ink/10 bg-white">
+  <div class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.2em] text-signal-ink">02 / Portfolio</p>
+        <h2 class="portfolio-title mt-3 text-[clamp(3rem,8vw,7rem)] font-semibold uppercase leading-[0.84] tracking-[-0.07em]">
+          <span class="block">Portfolio</span>
+        </h2>
+        <p class="mt-4 max-w-[680px] text-pretty text-[15px] leading-[1.75] text-muted-foreground">
+          Selected projects across fintech, social platforms, and internal systems — focused on
+          performance, reliability, and clean product delivery.
+        </p>
+      </div>
+      <p class="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        {portfolioItems.length} selected works
+      </p>
+    </div>
+
+    <Collapsible total={portfolioItems.length} noun="projects">
+      <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3" data-collapse-grid>
+      {
+        portfolioItems.map((item, index) => (
+          <article
+            data-collapse-item
+            class="portfolio-card group relative overflow-hidden rounded-[24px] border border-ink/10 bg-white"
+            data-reveal
+            style={`--reveal-delay: ${index * 100}ms`}
+          >
+            <div class="relative aspect-[16/10] overflow-hidden border-b border-ink/10 bg-ink/5">
+              <img
+                src={item.thumbnail}
+                alt={item.thumbnailAlt}
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+              <div class="absolute left-4 top-4 inline-flex rounded-full border border-white/30 bg-white/80 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-ink backdrop-blur-sm">
+                {item.type}
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-4 p-5 sm:p-6">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{item.workDate}</p>
+                <h3 class="mt-2 text-[24px] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
+                  {item.title}
+                </h3>
+                <p class="mt-3 text-[14px] leading-[1.7] text-muted-foreground">{item.description}</p>
+              </div>
+
+              <dl class="grid gap-3 border-t border-ink/10 pt-4 text-[12px]">
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-muted-foreground">Role</dt>
+                  <dd class="text-right font-medium text-ink">{item.role}</dd>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-muted-foreground">Type</dt>
+                  <dd class="text-right font-medium text-ink">{item.type}</dd>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-muted-foreground">Company / Client</dt>
+                  <dd class="text-right font-medium text-ink">{item.company}</dd>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <dt class="text-muted-foreground">Team</dt>
+                  <dd class="text-right font-medium text-ink">{item.teamSize}</dd>
+                </div>
+              </dl>
+
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Tech Stack</p>
+                <ul class="mt-2 flex flex-wrap gap-1.5">
+                  {item.techStack.map((tech) => (
+                    <li class="skill-chip">{tech}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="pt-1">
+                {item.link ? (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="group/link inline-flex items-center gap-2 text-[13px] font-medium text-signal-ink transition-colors duration-300 hover:text-ink"
+                  >
+                    Visit project
+                    <svg
+                      class="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </a>
+                ) : (
+                  <p class="text-[12px] italic text-muted-foreground">Private project / link on request</p>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    </Collapsible>
+  </div>
+</section>
