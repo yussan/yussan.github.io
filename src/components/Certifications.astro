@@ -1,0 +1,156 @@
+---
+import { credentialItems } from "@/data/certifications";
+
+const groups = [
+  {
+    key: "certification",
+    index: "06.1",
+    label: "Certifications",
+    note: "Verified credentials and registered works",
+    items: credentialItems.filter((item) => item.kind === "certification"),
+  },
+  {
+    key: "award",
+    index: "06.2",
+    label: "Awards & recognition",
+    note: "Competitions, nominations, and academic honours",
+    items: credentialItems.filter((item) => item.kind === "award"),
+  },
+] as const;
+---
+
+<section id="certifications" class="relative scroll-mt-24 overflow-hidden border-t border-ink/10 bg-white">
+  <div class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.2em] text-signal">06 / Certifications & Awards</p>
+        <h2
+          class="portfolio-title mt-3 text-[clamp(2.2rem,6vw,5.4rem)] font-semibold uppercase leading-[0.88] tracking-[-0.06em]"
+        >
+          <span class="block">Certifications</span>
+          <span class="block">&amp; Awards</span>
+        </h2>
+        <p class="mt-4 max-w-[680px] text-pretty text-[15px] leading-[1.75] text-muted-foreground">
+          Proof of the work behind the résumé — professional certifications, registered software,
+          and awards earned while shipping products and teaching others.
+        </p>
+      </div>
+      <p class="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        {credentialItems.length} credentials
+      </p>
+    </div>
+
+    <div class="mt-12 space-y-12">
+      {
+        groups.map((group) => (
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink/10 pb-4">
+              <div class="flex flex-wrap items-baseline gap-3">
+                <span class="text-[10px] uppercase tracking-[0.18em] text-signal-ink">{group.index}</span>
+                <h3 class="text-[20px] font-medium tracking-[-0.02em] text-ink">{group.label}</h3>
+                <span class="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  {group.note}
+                </span>
+              </div>
+              <span class="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                {group.items.length} {group.items.length === 1 ? "item" : "items"}
+              </span>
+            </div>
+
+            <ul class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {group.items.map((item, index) => {
+                const Tag = item.link ? "a" : "div";
+                return (
+                  <li data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+                    <Tag
+                      href={item.link}
+                      target={item.link ? "_blank" : undefined}
+                      rel={item.link ? "noreferrer" : undefined}
+                      class:list={[
+                        "portfolio-card group relative flex h-full flex-col rounded-[24px] border border-ink/10 bg-white p-5 sm:p-6",
+                        item.link && "transition-colors duration-300 hover:border-signal/30",
+                      ]}
+                    >
+                      <div class="flex items-start justify-between gap-4">
+                        <span
+                          class="grid size-14 shrink-0 place-items-center rounded-2xl border border-ink/10 bg-white shadow-[0_8px_24px_-18px_rgba(11,11,12,0.35)]"
+                          aria-hidden="true"
+                        >
+                          {item.kind === "certification" ? (
+                            <svg
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              class="text-ink"
+                            >
+                              <path d="M12 3 4.5 6v6c0 4.2 3 7.6 7.5 9 4.5-1.4 7.5-4.8 7.5-9V6L12 3Z" />
+                              <path d="m8.8 12 2.2 2.2 4.2-4.4" />
+                            </svg>
+                          ) : (
+                            <svg
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              class="text-signal-ink"
+                            >
+                              <circle cx="12" cy="9" r="5.2" />
+                              <path d="m8.6 13.4-1.3 7 4.7-2.6 4.7 2.6-1.3-7" />
+                            </svg>
+                          )}
+                        </span>
+
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                          {item.year}
+                        </span>
+                      </div>
+
+                      <h4 class="mt-6 text-[18px] font-medium leading-[1.25] tracking-[-0.02em] text-ink">
+                        {item.title}
+                      </h4>
+                      <p class="mt-2 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                        {item.issuer}
+                      </p>
+                      <p class="mt-3 flex-1 text-[13.5px] leading-[1.7] text-muted-foreground">
+                        {item.description}
+                      </p>
+
+                      {item.link && (
+                        <span class="mt-5 inline-flex items-center gap-2 border-t border-ink/10 pt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-signal-ink">
+                          View proof
+                          <svg
+                            class="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M7 17 17 7M8 7h9v9" />
+                          </svg>
+                        </span>
+                      )}
+                    </Tag>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
