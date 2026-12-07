@@ -1,6 +1,6 @@
 # yussan.github.io
 
-Portfolio of [Yusuf Akhsan](https://yussan.github.io), built with [Astro](https://astro.build/).
+Portfolio of [Yusuf Akhsan Hidayat](https://yussan.github.io), built with [Astro](https://astro.build/).
 
 ## Getting started
 

@@ -7,7 +7,7 @@ interface Props {
 }
 
 const {
-  title = "Yusuf Akhsan — Senior Fullstack Engineer",
+  title = "Yusuf Akhsan Hidayat — Senior Fullstack Engineer",
   description = "Full-Stack Engineer with 10 years of experience building high-concurrency, secure web applications across fintech and social media.",
 } = Astro.props;
 
@@ -160,6 +160,121 @@ const canonical = new URL(Astro.url.pathname, site);
         apply();
         window.addEventListener("resize", apply, { passive: true });
       });
+
+      const navLinks = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>('header nav a[href^="#"]'),
+      );
+      const navEntries = navLinks
+        .map((link) => {
+          const id = link.getAttribute("href")?.slice(1);
+          const section = id ? document.getElementById(id) : null;
+          return section ? { link, section } : null;
+        })
+        .filter((entry): entry is { link: HTMLAnchorElement; section: HTMLElement } => entry !== null);
+
+      if (navEntries.length) {
+        const mobileNav = document.querySelector<HTMLElement>("[data-mobile-nav]");
+        let activeId: string | null = null;
+
+        const centerMobileLink = (id: string) => {
+          if (!mobileNav || mobileNav.clientWidth === 0) return;
+          const link = mobileNav.querySelector<HTMLAnchorElement>(`a[href="#${id}"]`);
+          if (!link) return;
+
+          const barRect = mobileNav.getBoundingClientRect();
+          const linkRect = link.getBoundingClientRect();
+
+          // Already fully visible? Don't move the bar.
+          if (
+            linkRect.left >= barRect.left + 12 &&
+            linkRect.right <= barRect.right - 12
+          ) {
+            return;
+          }
+
+          const max = mobileNav.scrollWidth - mobileNav.clientWidth;
+          const centered =
+            mobileNav.scrollLeft +
+            (linkRect.left - barRect.left) -
+            (barRect.width - linkRect.width) / 2;
+
+          mobileNav.scrollTo({
+            left: Math.max(0, Math.min(centered, max)),
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        };
+
+        const setActive = (id: string | null) => {
+          if (id !== activeId) {
+            activeId = id;
+            if (id) centerMobileLink(id);
+          }
+
+          navLinks.forEach((link) => {
+            const active = id !== null && link.getAttribute("href") === `#${id}`;
+            link.classList.toggle("is-active", active);
+            if (active) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+          });
+        };
+
+        const headerOffset = () => {
+          const header = document.querySelector("header");
+          return (header instanceof HTMLElement ? header.offsetHeight : 72) + 40;
+        };
+
+        let lockUntil = 0;
+        let queued = false;
+
+        const updateActive = () => {
+          queued = false;
+          if (performance.now() < lockUntil) return;
+
+          const line = window.scrollY + headerOffset();
+          let current: string | null = null;
+
+          for (const { section } of navEntries) {
+            const top = section.getBoundingClientRect().top + window.scrollY;
+            if (top <= line) current = section.id;
+          }
+
+          // At the very top of the page nothing is above the line yet — default to the first link.
+          if (!current) current = navEntries[0].section.id;
+
+          const atBottom =
+            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+          if (atBottom) current = navEntries[navEntries.length - 1].section.id;
+
+          setActive(current);
+        };
+
+        const scheduleUpdate = () => {
+          if (queued) return;
+          queued = true;
+          window.requestAnimationFrame(updateActive);
+        };
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            const id = link.getAttribute("href")?.slice(1) ?? null;
+            lockUntil = performance.now() + 700;
+            setActive(id);
+            window.setTimeout(scheduleUpdate, 750);
+          });
+        });
+
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", () => {
+          if (activeId) centerMobileLink(activeId);
+        }, { passive: true });
+        window.addEventListener("hashchange", () => {
+          lockUntil = 0;
+          scheduleUpdate();
+        });
+
+        updateActive();
+      }
     </script>
   </body>
 </html>

@@ -44,4 +44,13 @@ export const contentChannels: ContentChannel[] = [
     link: "https://maugowes.com/author/yussan",
     logo: "/actions/MauGowes - Square.jpg"
   },
+  {
+    type: "blog",
+    channel: "Personal Blog",
+    title: "Author — Personal Blog",
+    description:
+      "This is my personal blog, discussing anything I want to write about, from personal experiences, opinions, to interesting things to share.",
+    link: "https://yussanid.blogspot.com",
+    logo: "/actions/blogger logo.png"
+  },
 ];

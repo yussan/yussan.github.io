@@ -1,70 +1,94 @@
 ---
 import { profile } from "@/data/profile";
+
+const navItems = [
+  { label: "About", href: "#about" },
+  { label: "Toolkit", href: "#toolkit" },
+  { label: "Portfolio", href: "#portfolio" },
+  { label: "Open Source", href: "#open-source" },
+  { label: "Writing", href: "#writing" },
+  { label: "Experience", href: "#experience" },
+  { label: "Awards", href: "#certifications" },
+  { label: "Contact", href: "#contact" },
+];
 ---
 
 <header class="site-header sticky top-0 z-50" data-site-header>
-  <div
-    class="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-10"
-  >
-    <a
-      href="#top"
-      class="group flex items-center gap-3"
-      aria-label={`${profile.name} — ${profile.role} — back to top`}
-    >
-      <img
-        src="/yussan-logo.png"
-        alt=""
-        width="40"
-        height="40"
-        class="size-10 shrink-0 rounded-[11px] object-cover transition-transform duration-500 ease-out group-hover:rotate-6"
-        aria-hidden="true"
-      />
-      <span class="hidden leading-tight sm:block">
-        <span class="block text-[14px] font-medium tracking-[-0.01em]"
-          >{profile.shortName}</span
+  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+    <div class="flex h-16 items-center justify-between lg:h-20">
+      <a
+        href="#top"
+        class="group flex items-center gap-3"
+      >
+        <img
+          src="/yussan-logo.png"
+          alt=""
+          width="40"
+          height="40"
+          class="size-10 shrink-0 rounded-[11px] object-cover transition-transform duration-500 ease-out group-hover:rotate-6"
+          aria-hidden="true"
+        />
+        <span class="hidden leading-tight sm:block">
+          <span class="block text-[14px] font-medium tracking-[-0.01em]"
+            >{profile.shortName}</span
+          >
+          <span class="mt-1 block text-[11px] uppercase tracking-[0.14em] text-muted-foreground"
+            >{profile.role}</span
+          >
+        </span>
+        <span class="sr-only">Back to top</span>
+      </a>
+
+      <nav
+        class="hidden items-center gap-5 text-[13px] font-medium lg:flex"
+        aria-label="Primary navigation"
+      >
+        {
+          navItems.map((item) => (
+            <a class="nav-link" href={item.href}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <a
+        href="#contact"
+        class="group inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-white py-2.5 pl-4 pr-2.5 text-[13px] font-medium text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white"
+      >
+        Get in touch
+        <span
+          class="grid size-8 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-ink"
+          aria-hidden="true"
         >
-        <span class="mt-1 block text-[11px] uppercase tracking-[0.14em] text-muted-foreground"
-          >{profile.role}</span
-        >
-      </span>
-    </a>
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </span>
+      </a>
+    </div>
 
     <nav
-      class="hidden items-center gap-5 text-[13px] font-medium lg:flex"
-      aria-label="Primary navigation"
+      class="nav-scroller -mx-5 flex gap-1.5 overflow-x-auto px-5 pb-2.5 sm:-mx-8 sm:px-8 lg:hidden"
+      aria-label="Section navigation"
+      data-mobile-nav
     >
-      <a class="nav-link" href="#about">About</a>
-      <a class="nav-link" href="#toolkit">Toolkit</a>
-      <a class="nav-link" href="#portfolio">Portfolio</a>
-      <a class="nav-link" href="#open-source">Open Source</a>
-      <a class="nav-link" href="#writing">Writing</a>
-      <a class="nav-link" href="#experience">Experience</a>
-      <a class="nav-link" href="#certifications">Awards</a>
-      <a class="nav-link" href="#contact">Contact</a>
+      {
+        navItems.map((item) => (
+          <a class="nav-pill" href={item.href}>
+            {item.label}
+          </a>
+        ))
+      }
     </nav>
-
-    <a
-      href={`mailto:${profile.email}`}
-      class="group inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-white py-2.5 pl-4 pr-2.5 text-[13px] font-medium text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white"
-    >
-      Get in touch
-      <span
-        class="grid size-8 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-ink"
-        aria-hidden="true"
-      >
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M7 17 17 7M8 7h9v9" />
-        </svg>
-      </span>
-    </a>
   </div>
 </header>

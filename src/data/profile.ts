@@ -1,6 +1,6 @@
 export const profile = {
   name: "Yusuf Akhsan Hidayat",
-  shortName: "Yusuf Akhsan",
+  shortName: "Yusuf Idayat",
   role: "Senior Fullstack Engineer",
   email: "business.yussan@gmail.com",
   whatsapp: "+62 85645777298",
