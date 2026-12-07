@@ -75,10 +75,10 @@ const groups = [
                         <span
                           class:list={[
                             "relative grid size-14 shrink-0 place-items-center rounded-full bg-white",
-                            "border border-ink/10",
                             item.logo && "overflow-hidden",
                           ]}
                         >
+                          <span aria-hidden="true" class="pointer-events-none absolute inset-0 z-10 rounded-full ring-1 ring-inset ring-ink/10"></span>
                           {item.kind === "certification" ? (
                             <svg
                               width="24"

@@ -35,7 +35,8 @@ const typeLabel = {
             style={`--reveal-delay: ${index * 90}ms`}
           >
             <div class="flex items-start justify-between gap-4">
-              <div class="grid size-14 place-items-center overflow-hidden rounded-full border border-ink/10 bg-white">
+              <div class="relative grid size-14 place-items-center overflow-hidden rounded-full bg-white">
+                <span aria-hidden="true" class="pointer-events-none absolute inset-0 z-10 rounded-full ring-1 ring-inset ring-ink/10"></span>
                 <img
                   src={item.logo}
                   alt={item.logoAlt}
