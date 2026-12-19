@@ -37,14 +37,14 @@ export const skillGroups = [
   },
   {
     label: "Backend",
-    items: ["Echo", "Flask"],
+    items: ["Echo", "Flask", "Nest JS", "Laravel", "Express", "FastAPI", "Node.js"],
   },
   {
     label: "Data",
-    items: ["MySQL", "MongoDB", "PostgreSQL"],
+    items: ["MySQL", "MongoDB", "PostgreSQL", "Redis", "ElasticSearch"],
   },
   {
     label: "Platform",
-    items: ["Docker", "Git"],
+    items: ["Docker", "Git", "CI/CD", "AWS", "GCP", "Vercel", "Ubuntu", "Nginx", "Apache"],
   },
 ] as const;
